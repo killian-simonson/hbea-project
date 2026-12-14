@@ -43,5 +43,5 @@ python3 main.py --grover --bits 4 > test-report.txt
 5. **NIST evaluation — Done (document)**: Checklist with references, evidence, status, explanation, and improvements.
 6. **Vulnerability report — Done (document)**: At least three vulnerabilities or limitations, impacts, and mitigations.
 7. **Technical report — Done (document)**: Reproducible design, implementation, experiments, results, limitations, and references.
-8. **Presentation — To do**: 3–5 slides covering the design, tests, Grover simulation, NIST evaluation, and conclusions.
+8. **Presentation — Done**: 3–5 slides covering the design, tests, Grover simulation, NIST evaluation, and conclusions.
 9. **README — Done**: Comprehensive project documentation.
