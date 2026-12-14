@@ -1,0 +1,835 @@
+
+TC-01 all zeros
+  Master key: 0000000000000000000000000000000000000000000000000000000000000000
+  Plaintext:  0000000000000000000000000000000000000000000000000000000000000000
+
+[ENCRYPT]
+  Master key (test only): 0000000000000000000000000000000000000000000000000000000000000000
+  Key segment 1: 00000000
+  Key segment 2: 00000000
+  Key segment 3: 00000000
+  Key segment 4: 00000000
+  Key segment 5: 00000000
+  Key segment 6: 00000000
+  Key segment 7: 00000000
+  Key segment 8: 00000000
+  Combined key 1: 0000000000000000
+    PC-1 output: 00000000000000
+    Shifted key: 00000000000000
+    Round key 1: 000000000000
+  Combined key 2: 0000000000000000
+    PC-1 output: 00000000000000
+    Shifted key: 00000000000000
+    Round key 2: 000000000000
+  Combined key 3: 0000000000000000
+    PC-1 output: 00000000000000
+    Shifted key: 00000000000000
+    Round key 3: 000000000000
+  Combined key 4: 0000000000000000
+    PC-1 output: 00000000000000
+    Shifted key: 00000000000000
+    Round key 4: 000000000000
+  Input segment 1: 00000000
+  Input segment 2: 00000000
+  Input segment 3: 00000000
+  Input segment 4: 00000000
+  Input segment 5: 00000000
+  Input segment 6: 00000000
+  Input segment 7: 00000000
+  Input segment 8: 00000000
+    IP input 1: 0000000000000000
+    Encryption post-IP 1: 0000000000000000
+      Expansion: 000000000000
+      XOR with round key: 000000000000
+      S-box output: EFA72C4D
+      P-permutation output: D8D8DBBC
+      Encryption post-feistel 1: 00000000D8D8DBBC
+    Encryption post-IP-1 1: 080802AAAA02A8AA
+    IP input 2: 0000000000000000
+    Encryption post-IP 2: 0000000000000000
+      Expansion: 000000000000
+      XOR with round key: 000000000000
+      S-box output: EFA72C4D
+      P-permutation output: D8D8DBBC
+      Encryption post-feistel 2: 00000000D8D8DBBC
+    Encryption post-IP-1 2: 080802AAAA02A8AA
+    IP input 3: 0000000000000000
+    Encryption post-IP 3: 0000000000000000
+      Expansion: 000000000000
+      XOR with round key: 000000000000
+      S-box output: EFA72C4D
+      P-permutation output: D8D8DBBC
+      Encryption post-feistel 3: 00000000D8D8DBBC
+    Encryption post-IP-1 3: 080802AAAA02A8AA
+    IP input 4: 0000000000000000
+    Encryption post-IP 4: 0000000000000000
+      Expansion: 000000000000
+      XOR with round key: 000000000000
+      S-box output: EFA72C4D
+      P-permutation output: D8D8DBBC
+      Encryption post-feistel 4: 00000000D8D8DBBC
+    Encryption post-IP-1 4: 080802AAAA02A8AA
+  Ciphertext: 080802AA080802AAAA02A8AAAA02A8AA080802AA080802AAAA02A8AAAA02A8AA
+
+[DECRYPT]
+  Master key (test only): 0000000000000000000000000000000000000000000000000000000000000000
+  Key segment 1: 00000000
+  Key segment 2: 00000000
+  Key segment 3: 00000000
+  Key segment 4: 00000000
+  Key segment 5: 00000000
+  Key segment 6: 00000000
+  Key segment 7: 00000000
+  Key segment 8: 00000000
+  Combined key 1: 0000000000000000
+    PC-1 output: 00000000000000
+    Shifted key: 00000000000000
+    Round key 1: 000000000000
+  Combined key 2: 0000000000000000
+    PC-1 output: 00000000000000
+    Shifted key: 00000000000000
+    Round key 2: 000000000000
+  Combined key 3: 0000000000000000
+    PC-1 output: 00000000000000
+    Shifted key: 00000000000000
+    Round key 3: 000000000000
+  Combined key 4: 0000000000000000
+    PC-1 output: 00000000000000
+    Shifted key: 00000000000000
+    Round key 4: 000000000000
+  Input segment 1: 080802AA
+  Input segment 2: 080802AA
+  Input segment 3: AA02A8AA
+  Input segment 4: AA02A8AA
+  Input segment 5: 080802AA
+  Input segment 6: 080802AA
+  Input segment 7: AA02A8AA
+  Input segment 8: AA02A8AA
+    IP input 1: 080802AAAA02A8AA
+    Decryption post-IP 1: 00000000D8D8DBBC
+      Expansion: 000000000000
+      XOR with round key: 000000000000
+      S-box output: EFA72C4D
+      P-permutation output: D8D8DBBC
+      Decryption post-feistel 1: 0000000000000000
+    Decryption post-IP-1 1: 0000000000000000
+    IP input 2: 080802AAAA02A8AA
+    Decryption post-IP 2: 00000000D8D8DBBC
+      Expansion: 000000000000
+      XOR with round key: 000000000000
+      S-box output: EFA72C4D
+      P-permutation output: D8D8DBBC
+      Decryption post-feistel 2: 0000000000000000
+    Decryption post-IP-1 2: 0000000000000000
+    IP input 3: 080802AAAA02A8AA
+    Decryption post-IP 3: 00000000D8D8DBBC
+      Expansion: 000000000000
+      XOR with round key: 000000000000
+      S-box output: EFA72C4D
+      P-permutation output: D8D8DBBC
+      Decryption post-feistel 3: 0000000000000000
+    Decryption post-IP-1 3: 0000000000000000
+    IP input 4: 080802AAAA02A8AA
+    Decryption post-IP 4: 00000000D8D8DBBC
+      Expansion: 000000000000
+      XOR with round key: 000000000000
+      S-box output: EFA72C4D
+      P-permutation output: D8D8DBBC
+      Decryption post-feistel 4: 0000000000000000
+    Decryption post-IP-1 4: 0000000000000000
+  Decrypted:  0000000000000000000000000000000000000000000000000000000000000000
+  Result: PASS
+
+TC-02 all ones
+  Master key: FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
+  Plaintext:  FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
+
+[ENCRYPT]
+  Master key (test only): FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
+  Key segment 1: FFFFFFFF
+  Key segment 2: FFFFFFFF
+  Key segment 3: FFFFFFFF
+  Key segment 4: FFFFFFFF
+  Key segment 5: FFFFFFFF
+  Key segment 6: FFFFFFFF
+  Key segment 7: FFFFFFFF
+  Key segment 8: FFFFFFFF
+  Combined key 1: FFFFFFFFFFFFFFFF
+    PC-1 output: FFFFFFFFFFFFFF
+    Shifted key: FFFFFFFFFFFFFF
+    Round key 1: FFFFFFFFFFFF
+  Combined key 2: FFFFFFFFFFFFFFFF
+    PC-1 output: FFFFFFFFFFFFFF
+    Shifted key: FFFFFFFFFFFFFF
+    Round key 2: FFFFFFFFFFFF
+  Combined key 3: FFFFFFFFFFFFFFFF
+    PC-1 output: FFFFFFFFFFFFFF
+    Shifted key: FFFFFFFFFFFFFF
+    Round key 3: FFFFFFFFFFFF
+  Combined key 4: FFFFFFFFFFFFFFFF
+    PC-1 output: FFFFFFFFFFFFFF
+    Shifted key: FFFFFFFFFFFFFF
+    Round key 4: FFFFFFFFFFFF
+  Input segment 1: FFFFFFFF
+  Input segment 2: FFFFFFFF
+  Input segment 3: FFFFFFFF
+  Input segment 4: FFFFFFFF
+  Input segment 5: FFFFFFFF
+  Input segment 6: FFFFFFFF
+  Input segment 7: FFFFFFFF
+  Input segment 8: FFFFFFFF
+    IP input 1: FFFFFFFFFFFFFFFF
+    Encryption post-IP 1: FFFFFFFFFFFFFFFF
+      Expansion: FFFFFFFFFFFF
+      XOR with round key: 000000000000
+      S-box output: EFA72C4D
+      P-permutation output: D8D8DBBC
+      Encryption post-feistel 1: FFFFFFFF27272443
+    Encryption post-IP-1 1: F7F7FD5555FD5755
+    IP input 2: FFFFFFFFFFFFFFFF
+    Encryption post-IP 2: FFFFFFFFFFFFFFFF
+      Expansion: FFFFFFFFFFFF
+      XOR with round key: 000000000000
+      S-box output: EFA72C4D
+      P-permutation output: D8D8DBBC
+      Encryption post-feistel 2: FFFFFFFF27272443
+    Encryption post-IP-1 2: F7F7FD5555FD5755
+    IP input 3: FFFFFFFFFFFFFFFF
+    Encryption post-IP 3: FFFFFFFFFFFFFFFF
+      Expansion: FFFFFFFFFFFF
+      XOR with round key: 000000000000
+      S-box output: EFA72C4D
+      P-permutation output: D8D8DBBC
+      Encryption post-feistel 3: FFFFFFFF27272443
+    Encryption post-IP-1 3: F7F7FD5555FD5755
+    IP input 4: FFFFFFFFFFFFFFFF
+    Encryption post-IP 4: FFFFFFFFFFFFFFFF
+      Expansion: FFFFFFFFFFFF
+      XOR with round key: 000000000000
+      S-box output: EFA72C4D
+      P-permutation output: D8D8DBBC
+      Encryption post-feistel 4: FFFFFFFF27272443
+    Encryption post-IP-1 4: F7F7FD5555FD5755
+  Ciphertext: F7F7FD55F7F7FD5555FD575555FD5755F7F7FD55F7F7FD5555FD575555FD5755
+
+[DECRYPT]
+  Master key (test only): FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
+  Key segment 1: FFFFFFFF
+  Key segment 2: FFFFFFFF
+  Key segment 3: FFFFFFFF
+  Key segment 4: FFFFFFFF
+  Key segment 5: FFFFFFFF
+  Key segment 6: FFFFFFFF
+  Key segment 7: FFFFFFFF
+  Key segment 8: FFFFFFFF
+  Combined key 1: FFFFFFFFFFFFFFFF
+    PC-1 output: FFFFFFFFFFFFFF
+    Shifted key: FFFFFFFFFFFFFF
+    Round key 1: FFFFFFFFFFFF
+  Combined key 2: FFFFFFFFFFFFFFFF
+    PC-1 output: FFFFFFFFFFFFFF
+    Shifted key: FFFFFFFFFFFFFF
+    Round key 2: FFFFFFFFFFFF
+  Combined key 3: FFFFFFFFFFFFFFFF
+    PC-1 output: FFFFFFFFFFFFFF
+    Shifted key: FFFFFFFFFFFFFF
+    Round key 3: FFFFFFFFFFFF
+  Combined key 4: FFFFFFFFFFFFFFFF
+    PC-1 output: FFFFFFFFFFFFFF
+    Shifted key: FFFFFFFFFFFFFF
+    Round key 4: FFFFFFFFFFFF
+  Input segment 1: F7F7FD55
+  Input segment 2: F7F7FD55
+  Input segment 3: 55FD5755
+  Input segment 4: 55FD5755
+  Input segment 5: F7F7FD55
+  Input segment 6: F7F7FD55
+  Input segment 7: 55FD5755
+  Input segment 8: 55FD5755
+    IP input 1: F7F7FD5555FD5755
+    Decryption post-IP 1: FFFFFFFF27272443
+      Expansion: FFFFFFFFFFFF
+      XOR with round key: 000000000000
+      S-box output: EFA72C4D
+      P-permutation output: D8D8DBBC
+      Decryption post-feistel 1: FFFFFFFFFFFFFFFF
+    Decryption post-IP-1 1: FFFFFFFFFFFFFFFF
+    IP input 2: F7F7FD5555FD5755
+    Decryption post-IP 2: FFFFFFFF27272443
+      Expansion: FFFFFFFFFFFF
+      XOR with round key: 000000000000
+      S-box output: EFA72C4D
+      P-permutation output: D8D8DBBC
+      Decryption post-feistel 2: FFFFFFFFFFFFFFFF
+    Decryption post-IP-1 2: FFFFFFFFFFFFFFFF
+    IP input 3: F7F7FD5555FD5755
+    Decryption post-IP 3: FFFFFFFF27272443
+      Expansion: FFFFFFFFFFFF
+      XOR with round key: 000000000000
+      S-box output: EFA72C4D
+      P-permutation output: D8D8DBBC
+      Decryption post-feistel 3: FFFFFFFFFFFFFFFF
+    Decryption post-IP-1 3: FFFFFFFFFFFFFFFF
+    IP input 4: F7F7FD5555FD5755
+    Decryption post-IP 4: FFFFFFFF27272443
+      Expansion: FFFFFFFFFFFF
+      XOR with round key: 000000000000
+      S-box output: EFA72C4D
+      P-permutation output: D8D8DBBC
+      Decryption post-feistel 4: FFFFFFFFFFFFFFFF
+    Decryption post-IP-1 4: FFFFFFFFFFFFFFFF
+  Decrypted:  FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
+  Result: PASS
+
+TC-03 incremental pattern
+  Master key: 000102030405060708090A0B0C0D0E0F101112131415161718191A1B1C1D1E1F
+  Plaintext:  000102030405060708090A0B0C0D0E0F101112131415161718191A1B1C1D1E1F
+
+[ENCRYPT]
+  Master key (test only): 000102030405060708090A0B0C0D0E0F101112131415161718191A1B1C1D1E1F
+  Key segment 1: 00010203
+  Key segment 2: 04050607
+  Key segment 3: 08090A0B
+  Key segment 4: 0C0D0E0F
+  Key segment 5: 10111213
+  Key segment 6: 14151617
+  Key segment 7: 18191A1B
+  Key segment 8: 1C1D1E1F
+  Combined key 1: 0001020308090A0B
+    PC-1 output: 0000000CC00F00
+    Shifted key: 00000009801E01
+    Round key 1: 000000086923
+  Combined key 2: 040506070C0D0E0F
+    PC-1 output: 0000000CCFFF00
+    Shifted key: 000000099FFE01
+    Round key 2: 000000996B37
+  Combined key 3: 1011121318191A1B
+    PC-1 output: 000000FCC00F0F
+    Shifted key: 000001E9801E1F
+    Round key 3: 1000884C6963
+  Combined key 4: 141516171C1D1E1F
+    PC-1 output: 000000FCCFFF0F
+    Shifted key: 000001E99FFE1F
+    Round key 4: 100088DD6B77
+  Input segment 1: 00010203
+  Input segment 2: 04050607
+  Input segment 3: 08090A0B
+  Input segment 4: 0C0D0E0F
+  Input segment 5: 10111213
+  Input segment 6: 14151617
+  Input segment 7: 18191A1B
+  Input segment 8: 1C1D1E1F
+    IP input 1: 0001020308090A0B
+    Encryption post-IP 1: 000000AA0000F0CC
+      Expansion: 0000017A1658
+      XOR with round key: 000001727F7B
+      S-box output: EFADEC35
+      P-permutation output: D38CDFFC
+      Encryption post-feistel 1: 0000F0CCD38CDF56
+    Encryption post-IP-1 1: 888A2B298E048FAD
+    IP input 2: 040506070C0D0E0F
+    Encryption post-IP 2: 0000FFAA0000F0CC
+      Expansion: 0000017A1658
+      XOR with round key: 000001E37D6F
+      S-box output: EFAD670D
+      P-permutation output: C8ACFBFC
+      Encryption post-feistel 2: 0000F0CCC8AC0456
+    Encryption post-IP-1 2: 00022BA1062487A5
+    IP input 3: 1011121318191A1B
+    Encryption post-IP 3: 00FF00AA0000F0CC
+      Expansion: 0000017A1658
+      XOR with round key: 100089367F3B
+      S-box output: DF06DC95
+      P-permutation output: 73CCD83B
+      Encryption post-feistel 3: 0000F0CC7333D891
+    Encryption post-IP-1 3: A2A00109AEA48D0F
+    IP input 4: 141516171C1D1E1F
+    Encryption post-IP 4: 00FFFFAA0000F0CC
+      Expansion: 0000017A1658
+      XOR with round key: 100089A77D2F
+      S-box output: DF06176D
+      P-permutation output: 68F8FC3A
+      Encryption post-feistel 4: 0000F0CC68070390
+    Encryption post-IP-1 4: 2828218106848507
+  Ciphertext: 888A2B2900022BA18E048FAD062487A5A2A0010928282181AEA48D0F06848507
+
+[DECRYPT]
+  Master key (test only): 000102030405060708090A0B0C0D0E0F101112131415161718191A1B1C1D1E1F
+  Key segment 1: 00010203
+  Key segment 2: 04050607
+  Key segment 3: 08090A0B
+  Key segment 4: 0C0D0E0F
+  Key segment 5: 10111213
+  Key segment 6: 14151617
+  Key segment 7: 18191A1B
+  Key segment 8: 1C1D1E1F
+  Combined key 1: 0001020308090A0B
+    PC-1 output: 0000000CC00F00
+    Shifted key: 00000009801E01
+    Round key 1: 000000086923
+  Combined key 2: 040506070C0D0E0F
+    PC-1 output: 0000000CCFFF00
+    Shifted key: 000000099FFE01
+    Round key 2: 000000996B37
+  Combined key 3: 1011121318191A1B
+    PC-1 output: 000000FCC00F0F
+    Shifted key: 000001E9801E1F
+    Round key 3: 1000884C6963
+  Combined key 4: 141516171C1D1E1F
+    PC-1 output: 000000FCCFFF0F
+    Shifted key: 000001E99FFE1F
+    Round key 4: 100088DD6B77
+  Input segment 1: 888A2B29
+  Input segment 2: 00022BA1
+  Input segment 3: 8E048FAD
+  Input segment 4: 062487A5
+  Input segment 5: A2A00109
+  Input segment 6: 28282181
+  Input segment 7: AEA48D0F
+  Input segment 8: 06848507
+    IP input 1: 888A2B298E048FAD
+    Decryption post-IP 1: 0000F0CCD38CDF56
+      Expansion: 0000017A1658
+      XOR with round key: 000001727F7B
+      S-box output: EFADEC35
+      P-permutation output: D38CDFFC
+      Decryption post-feistel 1: 000000AA0000F0CC
+    Decryption post-IP-1 1: 0001020308090A0B
+    IP input 2: 00022BA1062487A5
+    Decryption post-IP 2: 0000F0CCC8AC0456
+      Expansion: 0000017A1658
+      XOR with round key: 000001E37D6F
+      S-box output: EFAD670D
+      P-permutation output: C8ACFBFC
+      Decryption post-feistel 2: 0000FFAA0000F0CC
+    Decryption post-IP-1 2: 040506070C0D0E0F
+    IP input 3: A2A00109AEA48D0F
+    Decryption post-IP 3: 0000F0CC7333D891
+      Expansion: 0000017A1658
+      XOR with round key: 100089367F3B
+      S-box output: DF06DC95
+      P-permutation output: 73CCD83B
+      Decryption post-feistel 3: 00FF00AA0000F0CC
+    Decryption post-IP-1 3: 1011121318191A1B
+    IP input 4: 2828218106848507
+    Decryption post-IP 4: 0000F0CC68070390
+      Expansion: 0000017A1658
+      XOR with round key: 100089A77D2F
+      S-box output: DF06176D
+      P-permutation output: 68F8FC3A
+      Decryption post-feistel 4: 00FFFFAA0000F0CC
+    Decryption post-IP-1 4: 141516171C1D1E1F
+  Decrypted:  000102030405060708090A0B0C0D0E0F101112131415161718191A1B1C1D1E1F
+  Result: PASS
+
+TC-04 single-bit change
+  Master key: 000102030405060708090A0B0C0D0E0F101112131415161718191A1B1C1D1E1F
+  Plaintext:  000102030405060708090A0B0C0D0E0F101112131415161718191A1B1C1D1E1E
+
+[ENCRYPT]
+  Master key (test only): 000102030405060708090A0B0C0D0E0F101112131415161718191A1B1C1D1E1F
+  Key segment 1: 00010203
+  Key segment 2: 04050607
+  Key segment 3: 08090A0B
+  Key segment 4: 0C0D0E0F
+  Key segment 5: 10111213
+  Key segment 6: 14151617
+  Key segment 7: 18191A1B
+  Key segment 8: 1C1D1E1F
+  Combined key 1: 0001020308090A0B
+    PC-1 output: 0000000CC00F00
+    Shifted key: 00000009801E01
+    Round key 1: 000000086923
+  Combined key 2: 040506070C0D0E0F
+    PC-1 output: 0000000CCFFF00
+    Shifted key: 000000099FFE01
+    Round key 2: 000000996B37
+  Combined key 3: 1011121318191A1B
+    PC-1 output: 000000FCC00F0F
+    Shifted key: 000001E9801E1F
+    Round key 3: 1000884C6963
+  Combined key 4: 141516171C1D1E1F
+    PC-1 output: 000000FCCFFF0F
+    Shifted key: 000001E99FFE1F
+    Round key 4: 100088DD6B77
+  Input segment 1: 00010203
+  Input segment 2: 04050607
+  Input segment 3: 08090A0B
+  Input segment 4: 0C0D0E0F
+  Input segment 5: 10111213
+  Input segment 6: 14151617
+  Input segment 7: 18191A1B
+  Input segment 8: 1C1D1E1E
+    IP input 1: 0001020308090A0B
+    Encryption post-IP 1: 000000AA0000F0CC
+      Expansion: 0000017A1658
+      XOR with round key: 000001727F7B
+      S-box output: EFADEC35
+      P-permutation output: D38CDFFC
+      Encryption post-feistel 1: 0000F0CCD38CDF56
+    Encryption post-IP-1 1: 888A2B298E048FAD
+    IP input 2: 040506070C0D0E0F
+    Encryption post-IP 2: 0000FFAA0000F0CC
+      Expansion: 0000017A1658
+      XOR with round key: 000001E37D6F
+      S-box output: EFAD670D
+      P-permutation output: C8ACFBFC
+      Encryption post-feistel 2: 0000F0CCC8AC0456
+    Encryption post-IP-1 2: 00022BA1062487A5
+    IP input 3: 1011121318191A1B
+    Encryption post-IP 3: 00FF00AA0000F0CC
+      Expansion: 0000017A1658
+      XOR with round key: 100089367F3B
+      S-box output: DF06DC95
+      P-permutation output: 73CCD83B
+      Encryption post-feistel 3: 0000F0CC7333D891
+    Encryption post-IP-1 3: A2A00109AEA48D0F
+    IP input 4: 141516171C1D1E1E
+    Encryption post-IP 4: 00FFFF2A0000F0CC
+      Expansion: 0000017A1658
+      XOR with round key: 100089A77D2F
+      S-box output: DF06176D
+      P-permutation output: 68F8FC3A
+      Encryption post-feistel 4: 0000F0CC68070310
+    Encryption post-IP-1 4: 2828218106848505
+  Ciphertext: 888A2B2900022BA18E048FAD062487A5A2A0010928282181AEA48D0F06848505
+
+[DECRYPT]
+  Master key (test only): 000102030405060708090A0B0C0D0E0F101112131415161718191A1B1C1D1E1F
+  Key segment 1: 00010203
+  Key segment 2: 04050607
+  Key segment 3: 08090A0B
+  Key segment 4: 0C0D0E0F
+  Key segment 5: 10111213
+  Key segment 6: 14151617
+  Key segment 7: 18191A1B
+  Key segment 8: 1C1D1E1F
+  Combined key 1: 0001020308090A0B
+    PC-1 output: 0000000CC00F00
+    Shifted key: 00000009801E01
+    Round key 1: 000000086923
+  Combined key 2: 040506070C0D0E0F
+    PC-1 output: 0000000CCFFF00
+    Shifted key: 000000099FFE01
+    Round key 2: 000000996B37
+  Combined key 3: 1011121318191A1B
+    PC-1 output: 000000FCC00F0F
+    Shifted key: 000001E9801E1F
+    Round key 3: 1000884C6963
+  Combined key 4: 141516171C1D1E1F
+    PC-1 output: 000000FCCFFF0F
+    Shifted key: 000001E99FFE1F
+    Round key 4: 100088DD6B77
+  Input segment 1: 888A2B29
+  Input segment 2: 00022BA1
+  Input segment 3: 8E048FAD
+  Input segment 4: 062487A5
+  Input segment 5: A2A00109
+  Input segment 6: 28282181
+  Input segment 7: AEA48D0F
+  Input segment 8: 06848505
+    IP input 1: 888A2B298E048FAD
+    Decryption post-IP 1: 0000F0CCD38CDF56
+      Expansion: 0000017A1658
+      XOR with round key: 000001727F7B
+      S-box output: EFADEC35
+      P-permutation output: D38CDFFC
+      Decryption post-feistel 1: 000000AA0000F0CC
+    Decryption post-IP-1 1: 0001020308090A0B
+    IP input 2: 00022BA1062487A5
+    Decryption post-IP 2: 0000F0CCC8AC0456
+      Expansion: 0000017A1658
+      XOR with round key: 000001E37D6F
+      S-box output: EFAD670D
+      P-permutation output: C8ACFBFC
+      Decryption post-feistel 2: 0000FFAA0000F0CC
+    Decryption post-IP-1 2: 040506070C0D0E0F
+    IP input 3: A2A00109AEA48D0F
+    Decryption post-IP 3: 0000F0CC7333D891
+      Expansion: 0000017A1658
+      XOR with round key: 100089367F3B
+      S-box output: DF06DC95
+      P-permutation output: 73CCD83B
+      Decryption post-feistel 3: 00FF00AA0000F0CC
+    Decryption post-IP-1 3: 1011121318191A1B
+    IP input 4: 2828218106848505
+    Decryption post-IP 4: 0000F0CC68070310
+      Expansion: 0000017A1658
+      XOR with round key: 100089A77D2F
+      S-box output: DF06176D
+      P-permutation output: 68F8FC3A
+      Decryption post-feistel 4: 00FFFF2A0000F0CC
+    Decryption post-IP-1 4: 141516171C1D1E1E
+  Decrypted:  000102030405060708090A0B0C0D0E0F101112131415161718191A1B1C1D1E1E
+  Result: PASS
+
+TC-05 key bit changed
+  Master key: 000102030405060708090A0B0C0D0E0F101112131415161718191A1B1C1D1E1E
+  Plaintext:  000102030405060708090A0B0C0D0E0F101112131415161718191A1B1C1D1E1F
+
+[ENCRYPT]
+  Master key (test only): 000102030405060708090A0B0C0D0E0F101112131415161718191A1B1C1D1E1E
+  Key segment 1: 00010203
+  Key segment 2: 04050607
+  Key segment 3: 08090A0B
+  Key segment 4: 0C0D0E0F
+  Key segment 5: 10111213
+  Key segment 6: 14151617
+  Key segment 7: 18191A1B
+  Key segment 8: 1C1D1E1E
+  Combined key 1: 0001020308090A0B
+    PC-1 output: 0000000CC00F00
+    Shifted key: 00000009801E01
+    Round key 1: 000000086923
+  Combined key 2: 040506070C0D0E0F
+    PC-1 output: 0000000CCFFF00
+    Shifted key: 000000099FFE01
+    Round key 2: 000000996B37
+  Combined key 3: 1011121318191A1B
+    PC-1 output: 000000FCC00F0F
+    Shifted key: 000001E9801E1F
+    Round key 3: 1000884C6963
+  Combined key 4: 141516171C1D1E1E
+    PC-1 output: 000000FCCFFF0F
+    Shifted key: 000001E99FFE1F
+    Round key 4: 100088DD6B77
+  Input segment 1: 00010203
+  Input segment 2: 04050607
+  Input segment 3: 08090A0B
+  Input segment 4: 0C0D0E0F
+  Input segment 5: 10111213
+  Input segment 6: 14151617
+  Input segment 7: 18191A1B
+  Input segment 8: 1C1D1E1F
+    IP input 1: 0001020308090A0B
+    Encryption post-IP 1: 000000AA0000F0CC
+      Expansion: 0000017A1658
+      XOR with round key: 000001727F7B
+      S-box output: EFADEC35
+      P-permutation output: D38CDFFC
+      Encryption post-feistel 1: 0000F0CCD38CDF56
+    Encryption post-IP-1 1: 888A2B298E048FAD
+    IP input 2: 040506070C0D0E0F
+    Encryption post-IP 2: 0000FFAA0000F0CC
+      Expansion: 0000017A1658
+      XOR with round key: 000001E37D6F
+      S-box output: EFAD670D
+      P-permutation output: C8ACFBFC
+      Encryption post-feistel 2: 0000F0CCC8AC0456
+    Encryption post-IP-1 2: 00022BA1062487A5
+    IP input 3: 1011121318191A1B
+    Encryption post-IP 3: 00FF00AA0000F0CC
+      Expansion: 0000017A1658
+      XOR with round key: 100089367F3B
+      S-box output: DF06DC95
+      P-permutation output: 73CCD83B
+      Encryption post-feistel 3: 0000F0CC7333D891
+    Encryption post-IP-1 3: A2A00109AEA48D0F
+    IP input 4: 141516171C1D1E1F
+    Encryption post-IP 4: 00FFFFAA0000F0CC
+      Expansion: 0000017A1658
+      XOR with round key: 100089A77D2F
+      S-box output: DF06176D
+      P-permutation output: 68F8FC3A
+      Encryption post-feistel 4: 0000F0CC68070390
+    Encryption post-IP-1 4: 2828218106848507
+  Ciphertext: 888A2B2900022BA18E048FAD062487A5A2A0010928282181AEA48D0F06848507
+
+[DECRYPT]
+  Master key (test only): 000102030405060708090A0B0C0D0E0F101112131415161718191A1B1C1D1E1E
+  Key segment 1: 00010203
+  Key segment 2: 04050607
+  Key segment 3: 08090A0B
+  Key segment 4: 0C0D0E0F
+  Key segment 5: 10111213
+  Key segment 6: 14151617
+  Key segment 7: 18191A1B
+  Key segment 8: 1C1D1E1E
+  Combined key 1: 0001020308090A0B
+    PC-1 output: 0000000CC00F00
+    Shifted key: 00000009801E01
+    Round key 1: 000000086923
+  Combined key 2: 040506070C0D0E0F
+    PC-1 output: 0000000CCFFF00
+    Shifted key: 000000099FFE01
+    Round key 2: 000000996B37
+  Combined key 3: 1011121318191A1B
+    PC-1 output: 000000FCC00F0F
+    Shifted key: 000001E9801E1F
+    Round key 3: 1000884C6963
+  Combined key 4: 141516171C1D1E1E
+    PC-1 output: 000000FCCFFF0F
+    Shifted key: 000001E99FFE1F
+    Round key 4: 100088DD6B77
+  Input segment 1: 888A2B29
+  Input segment 2: 00022BA1
+  Input segment 3: 8E048FAD
+  Input segment 4: 062487A5
+  Input segment 5: A2A00109
+  Input segment 6: 28282181
+  Input segment 7: AEA48D0F
+  Input segment 8: 06848507
+    IP input 1: 888A2B298E048FAD
+    Decryption post-IP 1: 0000F0CCD38CDF56
+      Expansion: 0000017A1658
+      XOR with round key: 000001727F7B
+      S-box output: EFADEC35
+      P-permutation output: D38CDFFC
+      Decryption post-feistel 1: 000000AA0000F0CC
+    Decryption post-IP-1 1: 0001020308090A0B
+    IP input 2: 00022BA1062487A5
+    Decryption post-IP 2: 0000F0CCC8AC0456
+      Expansion: 0000017A1658
+      XOR with round key: 000001E37D6F
+      S-box output: EFAD670D
+      P-permutation output: C8ACFBFC
+      Decryption post-feistel 2: 0000FFAA0000F0CC
+    Decryption post-IP-1 2: 040506070C0D0E0F
+    IP input 3: A2A00109AEA48D0F
+    Decryption post-IP 3: 0000F0CC7333D891
+      Expansion: 0000017A1658
+      XOR with round key: 100089367F3B
+      S-box output: DF06DC95
+      P-permutation output: 73CCD83B
+      Decryption post-feistel 3: 00FF00AA0000F0CC
+    Decryption post-IP-1 3: 1011121318191A1B
+    IP input 4: 2828218106848507
+    Decryption post-IP 4: 0000F0CC68070390
+      Expansion: 0000017A1658
+      XOR with round key: 100089A77D2F
+      S-box output: DF06176D
+      P-permutation output: 68F8FC3A
+      Decryption post-feistel 4: 00FFFFAA0000F0CC
+    Decryption post-IP-1 4: 141516171C1D1E1F
+  Decrypted:  000102030405060708090A0B0C0D0E0F101112131415161718191A1B1C1D1E1F
+  Result: PASS
+
+Bit-change comparisons
+TC-03 vs TC-04: 1/256 bits (0.39%)
+TC-03 vs TC-05: 0/256 bits (0.00%)
+Non-hex input: PASS (rejected: plaintext must be a valid hexadecimal string)
+Wrong block length: PASS (rejected: block must be exactly 32 bytes)
+
+Grover experiment
+Qiskit version: 2.6.3
+Simulator: StatevectorSampler (local), seed 42
+Search qubits: 4
+Candidates: 16
+Plaintext: 000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f
+Ciphertext: 28a8a1a92220a10b8e8e2fa50c84a50d08820b8328a0010b2ea40d2786840f8d
+Marked candidates: [11]
+Number of marked states: 1
+Classical HBEA evaluations to build oracle: 16
+Grover iterations: 3
+global phase: π
+        ┌───┐          ┌───┐┌───┐               ┌───┐┌───┐               ┌───┐»
+   q_0: ┤ H ├───────■──┤ H ├┤ X ├────────────■──┤ X ├┤ H ├────────────■──┤ H ├»
+        ├───┤       │  ├───┤├───┤            │  ├───┤├───┤            │  ├───┤»
+   q_1: ┤ H ├───────■──┤ H ├┤ X ├────────────■──┤ X ├┤ H ├────────────■──┤ H ├»
+        ├───┤┌───┐  │  ├───┤├───┤┌───┐       │  ├───┤├───┤┌───┐       │  ├───┤»
+   q_2: ┤ H ├┤ X ├──■──┤ X ├┤ H ├┤ X ├───────■──┤ X ├┤ H ├┤ X ├───────■──┤ X ├»
+        ├───┤├───┤┌─┴─┐├───┤├───┤├───┤┌───┐┌─┴─┐├───┤├───┤├───┤┌───┐┌─┴─┐├───┤»
+   q_3: ┤ H ├┤ H ├┤ X ├┤ H ├┤ H ├┤ X ├┤ H ├┤ X ├┤ H ├┤ X ├┤ H ├┤ H ├┤ X ├┤ H ├»
+        └───┘└───┘└───┘└───┘└───┘└───┘└───┘└───┘└───┘└───┘└───┘└───┘└───┘└───┘»
+meas: 4/══════════════════════════════════════════════════════════════════════»
+                                                                              »
+«        ┌───┐               ┌───┐┌───┐               ┌───┐┌───┐               »
+«   q_0: ┤ X ├────────────■──┤ X ├┤ H ├────────────■──┤ H ├┤ X ├────────────■──»
+«        ├───┤            │  ├───┤├───┤            │  ├───┤├───┤            │  »
+«   q_1: ┤ X ├────────────■──┤ X ├┤ H ├────────────■──┤ H ├┤ X ├────────────■──»
+«        ├───┤┌───┐       │  ├───┤├───┤┌───┐       │  ├───┤├───┤┌───┐       │  »
+«   q_2: ┤ H ├┤ X ├───────■──┤ X ├┤ H ├┤ X ├───────■──┤ X ├┤ H ├┤ X ├───────■──»
+«        ├───┤├───┤┌───┐┌─┴─┐├───┤├───┤├───┤┌───┐┌─┴─┐├───┤├───┤├───┤┌───┐┌─┴─┐»
+«   q_3: ┤ H ├┤ X ├┤ H ├┤ X ├┤ H ├┤ X ├┤ H ├┤ H ├┤ X ├┤ H ├┤ H ├┤ X ├┤ H ├┤ X ├»
+«        └───┘└───┘└───┘└───┘└───┘└───┘└───┘└───┘└───┘└───┘└───┘└───┘└───┘└───┘»
+«meas: 4/══════════════════════════════════════════════════════════════════════»
+«                                                                              »
+«        ┌───┐┌───┐      ░ ┌─┐         
+«   q_0: ┤ X ├┤ H ├──────░─┤M├─────────
+«        ├───┤├───┤      ░ └╥┘┌─┐      
+«   q_1: ┤ X ├┤ H ├──────░──╫─┤M├──────
+«        ├───┤├───┤      ░  ║ └╥┘┌─┐   
+«   q_2: ┤ X ├┤ H ├──────░──╫──╫─┤M├───
+«        ├───┤├───┤┌───┐ ░  ║  ║ └╥┘┌─┐
+«   q_3: ┤ H ├┤ X ├┤ H ├─░──╫──╫──╫─┤M├
+«        └───┘└───┘└───┘ ░  ║  ║  ║ └╥┘
+«meas: 4/═══════════════════╩══╩══╩══╩═
+«                           0  1  2  3 
+
+[Grover recovered candidate 11 / VERIFY ENCRYPT]
+  Master key (test only): 9C48FA3EC2750C3535D0A70CF954392A2353A58EDE6FCF357663F3401797F387
+  Key segment 1: 9C48FA3E
+  Key segment 2: C2750C35
+  Key segment 3: 35D0A70C
+  Key segment 4: F954392A
+  Key segment 5: 2353A58E
+  Key segment 6: DE6FCF35
+  Key segment 7: 7663F340
+  Key segment 8: 1797F387
+  Combined key 1: 9C48FA3E35D0A70C
+    PC-1 output: 65265C34CD98FD
+    Shifted key: CA4CB8699B31FA
+    Round key 1: CC349F55BE4F
+  Combined key 2: C2750C35F954392A
+    PC-1 output: 1133DA7812ED4A
+    Shifted key: 2267B4E025DA95
+    Round key 2: E294BCC94D10
+  Combined key 3: 2353A58E7663F340
+    PC-1 output: 4CF27557B1C082
+    Shifted key: 99E4EAAF638104
+    Round key 3: EC3D48A31283
+  Combined key 4: DE6FCF351797F387
+    PC-1 output: E5474A7F7BF079
+    Shifted key: CA8E94FEF7E0F3
+    Round key 4: CD809FE7A79E
+  Input segment 1: 00010203
+  Input segment 2: 04050607
+  Input segment 3: 08090A0B
+  Input segment 4: 0C0D0E0F
+  Input segment 5: 10111213
+  Input segment 6: 14151617
+  Input segment 7: 18191A1B
+  Input segment 8: 1C1D1E1F
+    IP input 1: 0001020308090A0B
+    Encryption post-IP 1: 000000AA0000F0CC
+      Expansion: 0000017A1658
+      XOR with round key: CC349E2FA817
+      S-box output: BDDF7D1B
+      P-permutation output: BECF7BDA
+      Encryption post-feistel 1: 0000F0CCBECF7B70
+    Encryption post-IP-1 1: 28A8A1A98E8E2FA5
+    IP input 2: 040506070C0D0E0F
+    Encryption post-IP 2: 0000FFAA0000F0CC
+      Expansion: 0000017A1658
+      XOR with round key: E294BDB35B48
+      S-box output: 33D271A6
+      P-permutation output: 644767A3
+      Encryption post-feistel 2: 0000F0CC64479809
+    Encryption post-IP-1 2: 2220A10B0C84A50D
+    IP input 3: 1011121318191A1B
+    Encryption post-IP 3: 00FF00AA0000F0CC
+      Expansion: 0000017A1658
+      XOR with round key: EC3D49D904DB
+      S-box output: 0DE6503E
+      P-permutation output: 2A4F5534
+      Encryption post-feistel 3: 0000F0CC2AB0559E
+    Encryption post-IP-1 3: 08820B832EA40D27
+    IP input 4: 141516171C1D1E1F
+    Encryption post-IP 4: 00FFFFAA0000F0CC
+      Expansion: 0000017A1658
+      XOR with round key: CD809E9DB1C6
+      S-box output: BC0F7B74
+      P-permutation output: B2FC36F2
+      Encryption post-feistel 4: 0000F0CCB203C958
+    Encryption post-IP-1 4: 28A0010B86840F8D
+
+Measurement counts: {'1011': 3945, '0010': 8, '1000': 9, '1101': 12, '0101': 6, '1001': 12, '0110': 11, '0100': 11, '1110': 8, '1111': 15, '1100': 14, '0001': 12, '0000': 12, '0011': 3, '0111': 8, '1010': 10}
+Measurement probabilities: {'0000': 0.0029296875, '0001': 0.0029296875, '0010': 0.001953125, '0011': 0.000732421875, '0100': 0.002685546875, '0101': 0.00146484375, '0110': 0.002685546875, '0111': 0.001953125, '1000': 0.002197265625, '1001': 0.0029296875, '1010': 0.00244140625, '1011': 0.963134765625, '1100': 0.00341796875, '1101': 0.0029296875, '1110': 0.001953125, '1111': 0.003662109375}
+Measured success probability: 0.963134765625
+Theoretical success probability: 0.9613189697265625
+Random guess probability: 0.0625
+Classical worst-case queries: 16
+Classical average queries (unique uniformly placed target): 8.5
+Recovered candidate: 11
+Verification: PASS
+Nominal 256-bit Grover query estimate: 2.6725714601624168e+38
