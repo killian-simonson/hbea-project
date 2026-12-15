@@ -1,8 +1,6 @@
 from hashlib import sha256
 
 PRINT_DETAILS = True
-VERSION = "1.1"
-
 
 def print_details(label, data, indent=1):
     if PRINT_DETAILS:
@@ -123,7 +121,7 @@ P_PERMUTATION = (
     19, 13, 30, 6, 22, 11, 4, 25,
 )
 
-
+# Ensures the input is in bytes.
 def ensure_bytes(data):
     if isinstance(data, str):
         return data.encode("utf-8")
@@ -133,81 +131,80 @@ def ensure_bytes(data):
         return data
     raise TypeError("data must be a string, bytes, or bytearray")
 
-
+# Decodes hexadecimal text into bytes.
 def decode_hex(data, name):
     if not isinstance(data, str):
         raise TypeError(f"{name} must be a hexadecimal string")
     try:
         return bytes.fromhex(data)
     except ValueError as error:
-        raise ValueError(f"{name} must be a valid hexadecimal string") from error
+        raise ValueError(f"{name.capitalize()} must be a valid hexadecimal string") from error
 
-
+# XORs two equal-length byte strings.
 def xor_bytes(left, right):
     if len(left) != len(right):
-        raise ValueError("operands must have the same length")
+        raise ValueError("Operands must have the same length")
 
     left_int = int.from_bytes(left, "big")
     right_int = int.from_bytes(right, "big")
     return (left_int ^ right_int).to_bytes(len(left), "big")
 
-
+# Reorders input bits according to a permutation table.
 def permute(data, permutation):
     input_bits = len(data) * 8
     if any(position < 1 or position > input_bits for position in permutation):
-        raise ValueError("permutation positions must be within the input bit length")
+        raise ValueError("Permutation positions must be within the input bit length")
 
-    value = int.from_bytes(data, "big")
-    permuted = 0
     output_bits = len(permutation)
+    bits = f"{int.from_bytes(data, 'big'):0{input_bits}b}"
+    permuted = "".join(bits[position - 1] for position in permutation)
+    return int(permuted or "0", 2).to_bytes((output_bits + 7) // 8, "big")
 
-    for output_position, source_position in enumerate(permutation, start=1):
-        source_shift = input_bits - source_position
-        bit = (value >> source_shift) & 1
-        target_shift = output_bits - output_position
-        permuted |= bit << target_shift
-
-    return permuted.to_bytes((output_bits + 7) // 8, "big")
-
-
+# Applies the first DES-style key permutation.
 def permuted_choice_1(key):
     key = ensure_bytes(key)
     if len(key) != 8:
         raise ValueError("PC1 input must be exactly 8 bytes")
     return permute(key, PC1)
 
-
+# Applies the second DES-style key permutation.
 def permuted_choice_2(key):
     key = ensure_bytes(key)
     if len(key) != 7:
         raise ValueError("PC2 input must be exactly 7 bytes")
     return permute(key, PC2)
 
-
+# Transforms a Feistel half using expansion, mixing, substitution, and permutation.
 def feistel_function(right, key):
     if len(right) != 4 or len(key) != 6:
         raise ValueError("Feistel function expects a 4-byte half and 6-byte key")
 
+    # Expansion
     expanded = permute(right, EXPANSION)
     print_details("Expansion", expanded, 3)
+
+    # XOR with round key
     mixed = xor_bytes(expanded, key)
     print_details("XOR with round key", mixed, 3)
-    mixed_value = int.from_bytes(mixed, "big")
     substituted = 0
+    mixed_bits = f"{int.from_bytes(mixed, 'big'):048b}"
 
+    # Substitute each 6-bit group using the corresponding S-box.
     for index, box in enumerate(S_BOXES):
-        six_bits = (mixed_value >> (42 - 6 * index)) & 0x3F
-        row = ((six_bits & 0x20) >> 4) | (six_bits & 1)
-        column = (six_bits >> 1) & 0x0F
-        substituted = (substituted << 4) | box[row][column]
+        six_bits = mixed_bits[index * 6:(index + 1) * 6]    # Get the next 6 bits
+        row = int(six_bits[0] + six_bits[-1], 2)            # Get the row from the first and last bits
+        column = int(six_bits[1:-1], 2)                     # Get the column from the middle 4 bits
+        substituted = (substituted << 4) | box[row][column] # Append the 4-bit S-box output (shifting in order to concatenate)
 
     substituted_bytes = substituted.to_bytes(4, "big")
     print_details("S-box output", substituted_bytes, 3)
+    
+    # Final permutation
     result = permute(substituted_bytes, P_PERMUTATION)
     print_details("P-permutation output", result, 3)
     return result
 
-
+# Applies one Feistel round to a pair of halves.
 def feistel_round(left, right, key):
     if len(left) != 4 or len(right) != 4:
         raise ValueError("Feistel round expects two 4-byte halves")
@@ -216,36 +213,40 @@ def feistel_round(left, right, key):
     result = right + new_right
     return result
 
-
+# Applies the initial block permutation.
 def initial_permute(block):
     return permute(block, IP)
 
-
+# Applies the inverse initial block permutation.
 def reverse_initial_permute(block):
     return permute(block, IP_INV)
 
-
+# Concatenates two byte strings.
 def concat(left, right):
     return left + right
 
-
+# Splits block data into left and right halves.
 def split(data):
     mid = len(data) // 2
     return data[:mid], data[mid:] 
 
-
+# Derives the round keys from a master key or digest.
 def preprocess_key(key, key_is_digest=False):
     key = ensure_bytes(key)
     if key_is_digest:
         if len(key) != 32:
-            raise ValueError("master key digest must be exactly 32 bytes")
+            raise ValueError("Master key digest must be exactly 32 bytes")
         hashed = key
     else:
         hashed = sha256(key).digest()
+
+    # Split the 32-byte hashed key into 8 segments of 4 bytes each
     chunks = [hashed[i:i + 4] for i in range(0, len(hashed), 4)]
     print_details("Master key (test only)", hashed)
     for i, chunk in enumerate(chunks, 1):
         print_details(f"Key segment {i}", chunk)
+
+    # Combine the segments into 4 pairs for round key generation
     combined_keys = [
         concat(chunks[0], chunks[2]),
         concat(chunks[1], chunks[3]),
@@ -253,17 +254,18 @@ def preprocess_key(key, key_is_digest=False):
         concat(chunks[5], chunks[7]),
     ]
 
+    # Generate round keys using the combined segments
     round_keys = []
-    half_mask = (1 << 28) - 1
     for index, combined_key in enumerate(combined_keys, start=1):
         print_details(f"Combined key {index}", combined_key)
         selected_bytes = permuted_choice_1(combined_key)
         print_details("PC-1 output", selected_bytes, 2)
-        selected = int.from_bytes(selected_bytes, "big")
-        left, right = selected >> 28, selected & half_mask
-        left = ((left << 1) & half_mask) | (left >> 27)
-        right = ((right << 1) & half_mask) | (right >> 27)
-        shifted = ((left << 28) | right).to_bytes(7, "big")
+        selected_bits = f"{int.from_bytes(selected_bytes, 'big'):056b}"
+        left = selected_bits[:28]
+        right = selected_bits[28:]
+        left = left[1:] + left[:1]
+        right = right[1:] + right[:1]
+        shifted = int(left + right, 2).to_bytes(7, "big")
         print_details("Shifted key", shifted, 2)
         round_key = permuted_choice_2(shifted)
         print_details(f"Round key {index}", round_key, indent=2)
@@ -271,20 +273,25 @@ def preprocess_key(key, key_is_digest=False):
 
     return round_keys
 
-
+# Pads block data to an exact multiple of the block size.
 def pad_block(data, block_size):
     padding_length = block_size - (len(data) % block_size)
     return data + bytes([padding_length]) * padding_length
 
-
+# Encrypts one 32-byte block.
 def encrypt_block(block, key, key_is_digest=False):
     if len(block) != 32:
-        raise ValueError("block must be exactly 32 bytes")
+        raise ValueError("Block must be exactly 32 bytes")
+
+    # Derive round keys from the master key or digest
     round_keys = preprocess_key(key, key_is_digest)
 
+    # Split the block into 8 segments of 4 bytes each for processing
     chunks = [block[i:i + 4] for i in range(0, len(block), 4)]
     for i, chunk in enumerate(chunks, 1):
         print_details(f"Input segment {i}", chunk)
+
+    # Combine the segments into 4 pairs for encryption rounds
     combined = [
         concat(chunks[0], chunks[2]),
         concat(chunks[1], chunks[3]),
@@ -292,6 +299,7 @@ def encrypt_block(block, key, key_is_digest=False):
         concat(chunks[5], chunks[7]),
     ]
 
+    # Apply the Feistel rounds and permutations to each combined segment
     transformed = []
     for index, (subblock, round_key) in enumerate(zip(combined, round_keys), start=1):
         print_details(f"IP input {index}", subblock, 2)
@@ -304,6 +312,7 @@ def encrypt_block(block, key, key_is_digest=False):
         print_details(f"Encryption post-IP-1 {index}", restored, indent=2)
         transformed.append(restored)
 
+    # Reassemble the transformed segments into the final encrypted block
     output_chunks = [
         transformed[0][:4], transformed[1][:4],
         transformed[0][4:], transformed[1][4:],
@@ -313,12 +322,14 @@ def encrypt_block(block, key, key_is_digest=False):
     result = b"".join(output_chunks)
     return result
 
-
+# Encrypts hexadecimal plaintext with a hexadecimal key.
 def encrypt(plaintext, key):
     """Encrypt hexadecimal plaintext with a hexadecimal key; return hex ciphertext."""
     plaintext = decode_hex(plaintext, "plaintext")
     plaintext = pad_block(plaintext, 32)
     key = decode_hex(key, "key")
+
+    # Encrypt each 32-byte block of the padded plaintext individually using the provided key
     cipherblock_list = [
         encrypt_block(plaintext[i:i + 32], key)
         for i in range(0, len(plaintext), 32)
@@ -326,15 +337,20 @@ def encrypt(plaintext, key):
     ciphertext = b"".join(cipherblock_list)
     return ciphertext.hex()
 
-
+# Decrypts one 32-byte block.
 def decrypt_block(block, key, key_is_digest=False):
     if len(block) != 32:
-        raise ValueError("block must be exactly 32 bytes")
+        raise ValueError("Block must be exactly 32 bytes")
+
+    # Derive round keys from the master key or digest
     round_keys = preprocess_key(key, key_is_digest)
 
+    # Split the block into 8 segments of 4 bytes each for processing
     chunks = [block[i:i + 4] for i in range(0, len(block), 4)]
     for i, chunk in enumerate(chunks, 1):
         print_details(f"Input segment {i}", chunk)
+
+    # Combine the segments into 4 pairs for decryption rounds
     combined = [
         concat(chunks[0], chunks[2]),
         concat(chunks[1], chunks[3]),
@@ -342,6 +358,7 @@ def decrypt_block(block, key, key_is_digest=False):
         concat(chunks[5], chunks[7]),
     ]
 
+    # Apply the Feistel rounds and permutations to each combined segment in reverse order
     restored = []
     for index, (subblock, round_key) in enumerate(zip(combined, round_keys), start=1):
         print_details(f"IP input {index}", subblock, 2)
@@ -356,6 +373,7 @@ def decrypt_block(block, key, key_is_digest=False):
         print_details(f"Decryption post-IP-1 {index}", restored_block, indent=2)
         restored.append(restored_block)
 
+    # Reassemble the restored segments into the final decrypted block
     output_chunks = [
         restored[0][:4], restored[1][:4],
         restored[0][4:], restored[1][4:],
@@ -365,27 +383,28 @@ def decrypt_block(block, key, key_is_digest=False):
     result = b"".join(output_chunks)
     return result
 
-
+# Removes and validates block padding.
 def unpad_block(data):
     if not data:
-        raise ValueError("cannot unpad empty data")
+        raise ValueError("Cannot unpad empty data")
 
     padding_length = data[-1]
     if padding_length < 1 or padding_length > 32:
-        raise ValueError("invalid padding")
+        raise ValueError("Invalid padding")
     if data[-padding_length:] != bytes([padding_length]) * padding_length:
-        raise ValueError("invalid padding")
+        raise ValueError("Invalid padding")
     result = data[:-padding_length]
     return result
 
-
+# Decrypts hexadecimal ciphertext with a hexadecimal key.
 def decrypt(ciphertext, key):
     """Decrypt hexadecimal ciphertext with a hexadecimal key; return hex plaintext."""
     ciphertext = decode_hex(ciphertext, "ciphertext")
     key = decode_hex(key, "key")
     if len(ciphertext) % 32:
-        raise ValueError("ciphertext length must be a multiple of 32 bytes")
+        raise ValueError("Ciphertext length must be a multiple of 32 bytes")
 
+    # Decrypt each 32-byte block of the ciphertext individually using the provided key
     plainblock_list = [
         decrypt_block(ciphertext[i:i + 32], key)
         for i in range(0, len(ciphertext), 32)
@@ -479,6 +498,8 @@ def test_hex_inputs():
 
 def grover_experiment(n_bits=4):
     """Reduced HBEA search using a classically constructed lookup oracle."""
+
+    # Import Grover dependencies
     import math
     import qiskit
     import matplotlib.pyplot as plt
@@ -487,24 +508,37 @@ def grover_experiment(n_bits=4):
     from qiskit.primitives import StatevectorSampler
     from qiskit.visualization import plot_histogram
 
+    # Configure the search
     shots = 4096
     target = 11
     n_keys = 2 ** n_bits
+
+    # Validate the search parameters
     if not 0 <= target < n_keys or shots < 1:
         raise ValueError('Invalid target or shot count')
+
+    # Prepare the plaintext and key candidates
     plaintext = bytes(range(32))
     global PRINT_DETAILS
     previous_details = PRINT_DETAILS
     PRINT_DETAILS = False
     keys = [sha256(f'candidate-{i}'.encode()).digest() for i in range(n_keys)]
+
+    # Encrypt the target block
     print_detail_section(f"Grover target candidate {target} / ENCRYPT")
     ciphertext = encrypt_block(plaintext, keys[target], key_is_digest=True)
+
+    # Build the marked-candidate list
     marked = []
     for candidate, key in enumerate(keys):
         print_detail_section(f"Grover candidate {candidate} / ORACLE ENCRYPT")
         if encrypt_block(plaintext, key, key_is_digest=True) == ciphertext:
             marked.append(candidate)
+
+    # Restore intermediate output settings
     PRINT_DETAILS = previous_details
+
+    # Display the experiment configuration
     print('\nGrover experiment')
     print('Qiskit version:', qiskit.__version__)
     print('Simulator: StatevectorSampler (local), seed 42')
@@ -515,9 +549,12 @@ def grover_experiment(n_bits=4):
     print('Marked candidates:', marked)
     print('Number of marked states:', len(marked))
     print('Classical HBEA evaluations to build oracle:', n_keys)
+
+    # Require exactly one marked candidate
     if len(marked) != 1:
         raise ValueError('Expected exactly one marked candidate')
 
+    # Construct the oracle circuit
     oracle = QuantumCircuit(n_bits, name='Oracle')
     for candidate in marked:
         zeros = [i for i in range(n_bits) if not (candidate >> i) & 1]
@@ -529,8 +566,11 @@ def grover_experiment(n_bits=4):
         for i in zeros:
             oracle.x(i)
 
+    # Calculate the Grover iteration count
     theta = math.asin(math.sqrt(len(marked) / n_keys))
     iterations = math.floor(math.pi / (4 * theta))
+
+    # Build and measure the Grover circuit
     operator = grover_operator(oracle)
     circuit = QuantumCircuit(n_bits)
     circuit.h(range(n_bits))
@@ -540,13 +580,18 @@ def grover_experiment(n_bits=4):
     print('Grover iterations:', iterations)
     print(circuit.draw())
 
+    # Run the quantum simulation
     sampler = StatevectorSampler(seed=42)
     result = sampler.run([circuit], shots=shots).result()
     counts = result[0].data.meas.get_counts()
+
+    # Recover and verify the candidate
     target_bits = format(target, f'0{n_bits}b')
     recovered = int(max(counts, key=counts.get), 2)
     print_detail_section(f"Grover recovered candidate {recovered} / VERIFY ENCRYPT")
     verified = encrypt_block(plaintext, keys[recovered], key_is_digest=True) == ciphertext
+
+    # Display measurement results
     print('\nMeasurement counts:', counts)
     print('Measurement probabilities:', {k: v / shots for k, v in sorted(counts.items())})
     print('Measured success probability:', counts.get(target_bits, 0) / shots)
@@ -556,7 +601,11 @@ def grover_experiment(n_bits=4):
     print('Classical average queries (unique uniformly placed target):', (n_keys + 1) / 2)
     print('Recovered candidate:', recovered)
     print('Verification:', 'PASS' if verified else 'FAIL')
+
+    # Display the nominal Grover estimate
     print('Nominal 256-bit Grover query estimate:', math.pi / 4 * 2 ** 128)
+
+    # Save the circuit and histogram
     circuit.draw(output='mpl', filename='grover_circuit.png')
     figure = plot_histogram(counts)
     figure.savefig('grover_results.png', bbox_inches='tight')
@@ -576,6 +625,8 @@ if __name__ == '__main__':
     parser.add_argument('--quiet', action='store_true', help='Suppress intermediate values')
     args = parser.parse_args()
     PRINT_DETAILS = not args.quiet
+
+    # Run the functional tests and optionally the Grover experiment
     if not test_hex_inputs():
         raise SystemExit(1)
     if args.grover and not grover_experiment(args.bits):
