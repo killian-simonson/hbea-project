@@ -449,6 +449,7 @@ def test_hex_inputs():
         ),
     )
 
+    # Run the test vectors and report results
     all_passed = True
     ciphertexts = []
     for test_id, key_hex, plaintext_hex in test_vectors:
@@ -457,6 +458,8 @@ def test_hex_inputs():
         print(f"\n{test_id}")
         print(f"  Master key: {key.hex().upper()}")
         print(f"  Plaintext:  {plaintext.hex().upper()}")
+
+        # Encrypt and decrypt the block, checking for round-trip correctness
         try:
             print_detail_section("ENCRYPT")
             ciphertext = encrypt_block(plaintext, key, key_is_digest=True)
@@ -477,11 +480,15 @@ def test_hex_inputs():
         except Exception as error:
             print(f"  Decryption FAIL: {error}")
             all_passed = False
+
+    # Report bit-change comparisons and invalid input tests
     print("\nBit-change comparisons")
     for i, label in [(3, "TC-03 vs TC-04"), (4, "TC-03 vs TC-05")]:
         if ciphertexts[2] is not None and ciphertexts[i] is not None:
             distance = sum((a ^ b).bit_count() for a, b in zip(ciphertexts[2], ciphertexts[i]))
             print(f"{label}: {distance}/256 bits ({distance/256:.2%})")
+
+    # Report invalid input tests
     for label, action in [("Non-hex input", lambda: decode_hex("GG", "plaintext")),
                           ("Wrong block length", lambda: encrypt_block(b"short", bytes(32), True))]:
         try:
