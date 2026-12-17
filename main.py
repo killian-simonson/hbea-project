@@ -558,11 +558,17 @@ def grover_experiment(n_bits=4):
     oracle = QuantumCircuit(n_bits, name='Oracle')
     for candidate in marked:
         zeros = [i for i in range(n_bits) if not (candidate >> i) & 1]
+
+        # Flip qubits corresponding to 0 bits in the candidate
         for i in zeros:
-            oracle.x(i)
+            oracle.x(i)     
+
+        # Apply Hadamard, multi-controlled X, and Hadamard to mark the candidate
         oracle.h(n_bits - 1)
         oracle.mcx(list(range(n_bits - 1)), n_bits - 1)
         oracle.h(n_bits - 1)
+
+        # Restore the qubits to their original state
         for i in zeros:
             oracle.x(i)
 
